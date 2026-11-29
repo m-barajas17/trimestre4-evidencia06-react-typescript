@@ -1,0 +1,1 @@
+import type { Incidencia } from "../types"; export function IncidentCard({item}:{item:Incidencia}) { return <article className="card"><h2><a href={`#/incidencias/${item.id}`}>{item.titulo}</a></h2><p>Estado: {item.estado}</p><p>Prioridad: {item.prioridad}</p></article>; }

@@ -1,0 +1,4 @@
+[
+  {"id": 1, "titulo": "La pantalla de reservas no muestra el motivo", "estado": "abierta", "prioridad": "alta"},
+  {"id": 2, "titulo": "Sala Roble no aparece en resultados", "estado": "en revisión", "prioridad": "media"}
+]

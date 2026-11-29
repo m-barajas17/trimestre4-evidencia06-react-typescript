@@ -1,0 +1,1 @@
+export function SearchBox({value,onChange}:{value:string;onChange:(value:string)=>void}) { return <div><label htmlFor="buscar">Buscar por título</label><input id="buscar" value={value} onChange={e=>onChange(e.target.value)}/></div>; }

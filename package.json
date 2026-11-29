@@ -1,0 +1,7 @@
+{
+  "name": "adso-laboratorio-incidencias", "version": "1.0.0", "private": true,
+  "type": "module",
+  "scripts": {"dev": "vite", "build": "tsc -b && vite build", "typecheck": "tsc --noEmit", "test": "vitest run"},
+  "dependencies": {"react": "^19.3.0", "react-dom": "^19.3.0"},
+  "devDependencies": {"@testing-library/react": "^16.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "@vitejs/plugin-react": "^6.3.0", "typescript": "^7.0.0", "vite": "^8.3.0", "vitest": "^5.1.0", "jsdom": "^26.0.0"}
+}

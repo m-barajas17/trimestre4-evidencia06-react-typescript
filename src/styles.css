@@ -1,0 +1,10 @@
+body{font:1rem/1.5 Arial,sans-serif;margin:0;color:#111}header,nav,main{padding:1rem;max-width:70rem;margin:auto}nav{display:flex;gap:1rem}.card{border:1px solid #666;padding:1rem;margin:1rem 0}input,select,button{display:block;font:inherit;margin:.4rem 0;padding:.55rem}:focus-visible{outline:3px solid #111;outline-offset:2px}form{max-width:32rem}
+/* Diseño adaptado para Miguel Barajas. */
+body{font-family:Segoe UI,Arial,sans-serif;background:#f1f6fa;color:#142c45}h1,h2{font-family:Georgia,serif}
+header{background:#142c45;color:#fff;border-bottom:5px solid #007d80;max-width:none;box-sizing:border-box}
+header>*{max-width:70rem;margin-left:auto;margin-right:auto}header a{color:#fff}
+nav{flex-wrap:wrap}a{color:#006668}main{box-sizing:border-box}.card{background:#fff;border-radius:12px;border:1px solid #b4c9d6;border-left:5px solid #007d80}
+form{background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #b4c9d6;box-sizing:border-box}
+input,select{max-width:100%;box-sizing:border-box;background:#fff;color:#142c45;border:1px solid #687f91;border-radius:6px}
+button{background:#006e70;color:#fff;border:1px solid #006e70;border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid #7a3e00;outline-offset:4px}
