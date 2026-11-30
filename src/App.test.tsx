@@ -1,6 +1,57 @@
-import {afterEach,expect,it,vi} from "vitest"; import {cleanup,fireEvent,render,screen} from "@testing-library/react"; import App from "./App";
-afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();localStorage.clear();location.hash="";});
-it("muestra el formulario y valida un título corto",async()=>{location.hash="#/nueva";vi.stubGlobal("fetch",vi.fn().mockResolvedValue(new Response("[]",{status:200})));render(<App/>);fireEvent.change(screen.getByLabelText("Título"),{target:{value:"ab"}});fireEvent.click(screen.getByRole("button",{name:"Guardar"}));expect(await screen.findByText("Escriba al menos cinco caracteres.")).toBeTruthy();expect(localStorage.length).toBe(0);});
-it("carga datos y muestra estado vacío al filtrar",async()=>{location.hash="#/incidencias";vi.stubGlobal("fetch",vi.fn().mockResolvedValue(new Response(JSON.stringify([{id:1,titulo:"Reserva de sala",estado:"abierta",prioridad:"alta"}]),{status:200})));render(<App/>);expect(await screen.findByText("Reserva de sala")).toBeTruthy();fireEvent.change(screen.getByLabelText("Buscar por título"),{target:{value:"inexistente"}});expect(screen.getByText("No hay incidencias para mostrar.")).toBeTruthy();});
-it("comunica el fallo del servicio y ofrece reintentar",async()=>{location.hash="#/incidencias";vi.stubGlobal("fetch",vi.fn().mockRejectedValue(new Error("sin conexión")));render(<App/>);expect(await screen.findByText("No se pudieron cargar los datos.")).toBeTruthy();expect(screen.getByRole("button",{name:"Reintentar"})).toBeTruthy();});
-it("guarda una incidencia válida con datos ficticios",async()=>{location.hash="#/nueva";vi.stubGlobal("fetch",vi.fn().mockResolvedValue(new Response("[]",{status:200})));render(<App/>);fireEvent.change(screen.getByLabelText("Título"),{target:{value:"Falla de reserva"}});fireEvent.click(screen.getByRole("button",{name:"Guardar"}));expect(localStorage.getItem("adso-incidencias-demo")).toContain("Falla de reserva");});
+import { render, screen, fireEvent } from "@testing-library/react";
+import { vi, beforeEach, it, expect } from "vitest";
+import App from "./App";
+import { guardar, obtener } from "./services/api";
+const items = [
+  {
+    id: 1,
+    titulo: "Error de acceso",
+    prioridad: "alta",
+    descripcion: "Descripción ficticia",
+  },
+];
+beforeEach(() => {
+  localStorage.clear();
+  window.location.hash = "#/incidencias";
+  window.history.replaceState({}, "", "/");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({ ok: true, json: async () => items }),
+  );
+});
+it("carga y filtra incidencias", async () => {
+  render(<App />);
+  expect(await screen.findByText("Error de acceso")).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Filtrar por título"), {
+    target: { value: "no existe" },
+  });
+  expect(
+    screen.getByText("No hay incidencias para mostrar."),
+  ).toBeInTheDocument();
+});
+it("rechaza titulo corto sin guardar", () => {
+  expect(() => guardar("ab", "media", "")).toThrow("al menos 5");
+  expect(localStorage.getItem("mesa-incidencias")).toBeNull();
+});
+it("guarda y recupera una solicitud simulada", async () => {
+  guardar("Solicitud válida", "media", "detalle");
+  expect((await obtener()).length).toBe(2);
+});
+it("muestra error recuperable de red", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("Sin conexión")));
+  render(<App />);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Sin conexión");
+  expect(screen.getByText("Reintentar")).toBeInTheDocument();
+});
+it("rechaza una respuesta incompleta", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue({ ok: true, json: async () => [{ id: 1 }] }),
+  );
+  await expect(obtener()).rejects.toThrow("incompletos");
+});
+it("muestra el detalle por id", async () => {
+  window.location.hash = "#/incidencias/1";
+  render(<App />);
+  expect(await screen.findByText("Descripción ficticia")).toBeInTheDocument();
+});

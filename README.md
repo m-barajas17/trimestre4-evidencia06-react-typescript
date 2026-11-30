@@ -1,19 +1,3 @@
-# Evidencia 06 · Laboratorio React y TypeScript
+# Evidencia 06 - Mesa de incidencias
 
-Miguel Barajas · ADSO · Cuarto trimestre.
-
-Aplicación de incidencias con lista, detalle, filtro, formulario y seis componentes reutilizables. Se conserva el contenido funcional del material de referencia adjunto y se adapta su presentación. Los datos son ficticios.
-
-## Ejecutar
-
-Node.js 24 o posterior. Ejecutar `npm ci --ignore-scripts`, `npm run dev`, `npm run build`, `npm test` y `npm run typecheck`.
-
-Rutas: `#/incidencias`, `#/incidencias/:id` y `#/nueva`. El GET usa `public/incidencias.json`; las altas se guardan en localStorage. Abrir `?error=1#/incidencias` para observar el fallo simulado y el botón Reintentar. No hay una API de producción.
-
-## Comprobaciones
-
-Cuatro pruebas de componentes cubren validación, carga y filtro, error de servicio y guardado. GitHub Actions ejecuta instalación, tipos, compilación y pruebas en cada cambio. Los resultados remotos se consultan en Actions; no deben confundirse con los registros originales del ejemplo.
-
-## Referencias
-
-Guía de aprendizaje adjunta de cuarto trimestre, evidencia 6, y laboratorio recibido como material de referencia. Los aportes de esta adaptación incluyen presentación visual, empaquetado y comprobaciones registradas durante la preparación.
+Requisitos: Node.js 22.12 o superior. Desde la raíz del proyecto: npm ci; npm run dev. Para comprobar: npm run typecheck; npm test; npm run build. La versión exacta de dependencias está en package-lock.json. Rutas: #/incidencias, #/incidencias/1 y #/nueva. Datos JSON locales y altas en localStorage; no hay backend. ?error=1 simula indisponibilidad. No subir node_modules ni .env.

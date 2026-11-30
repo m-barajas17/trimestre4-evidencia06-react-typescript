@@ -1,1 +1,0 @@
-export function Navigation() { return <nav aria-label="Navegación principal"><a href="#/incidencias">Lista</a><a href="#/nueva">Nueva incidencia</a></nav>; }

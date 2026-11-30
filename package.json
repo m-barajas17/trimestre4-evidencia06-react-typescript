@@ -1,7 +1,35 @@
 {
-  "name": "adso-laboratorio-incidencias", "version": "1.0.0", "private": true,
+  "name": "mesa-incidencias-miguel",
+  "version": "1.0.0",
+  "private": true,
   "type": "module",
-  "scripts": {"dev": "vite", "build": "tsc -b && vite build", "typecheck": "tsc --noEmit", "test": "vitest run"},
-  "dependencies": {"react": "^19.3.0", "react-dom": "^19.3.0"},
-  "devDependencies": {"@testing-library/react": "^16.0.0", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0", "@vitejs/plugin-react": "^6.3.0", "typescript": "^7.0.0", "vite": "^8.3.0", "vitest": "^5.1.0", "jsdom": "^26.0.0"}
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "vite": "^8.3.8",
+    "@vitejs/plugin-react": "^6.3.0",
+    "vitest": "^5.1.1",
+    "jsdom": "^31.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@testing-library/jest-dom": "^8.0.0",
+    "eslint": "^10.15.0",
+    "@eslint/js": "^10.0.1",
+    "typescript-eslint": "^8.74.0",
+    "prettier": "^3.10.1"
+  }
 }

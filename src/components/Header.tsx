@@ -1,1 +1,0 @@
-export function Header() { return <header><p className="brand">Laboratorio ADSO</p><a href="#contenido">Saltar al contenido</a></header>; }

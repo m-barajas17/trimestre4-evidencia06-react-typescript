@@ -1,4 +1,14 @@
 [
-  {"id": 1, "titulo": "La pantalla de reservas no muestra el motivo", "estado": "abierta", "prioridad": "alta"},
-  {"id": 2, "titulo": "Sala Roble no aparece en resultados", "estado": "en revisión", "prioridad": "media"}
+  {
+    "id": 1,
+    "titulo": "Pantalla de acceso sin mensaje de error",
+    "prioridad": "alta",
+    "descripcion": "Se requiere indicar qué campo debe corregirse."
+  },
+  {
+    "id": 2,
+    "titulo": "Botón de guardar fuera de la vista móvil",
+    "prioridad": "media",
+    "descripcion": "El botón pierde visibilidad en pantallas pequeñas."
+  }
 ]

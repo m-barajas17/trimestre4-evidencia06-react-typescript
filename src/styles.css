@@ -1,10 +1,200 @@
-body{font:1rem/1.5 Arial,sans-serif;margin:0;color:#111}header,nav,main{padding:1rem;max-width:70rem;margin:auto}nav{display:flex;gap:1rem}.card{border:1px solid #666;padding:1rem;margin:1rem 0}input,select,button{display:block;font:inherit;margin:.4rem 0;padding:.55rem}:focus-visible{outline:3px solid #111;outline-offset:2px}form{max-width:32rem}
-/* Diseño adaptado para Miguel Barajas. */
-body{font-family:Segoe UI,Arial,sans-serif;background:#f1f6fa;color:#142c45}h1,h2{font-family:Georgia,serif}
-header{background:#142c45;color:#fff;border-bottom:5px solid #007d80;max-width:none;box-sizing:border-box}
-header>*{max-width:70rem;margin-left:auto;margin-right:auto}header a{color:#fff}
-nav{flex-wrap:wrap}a{color:#006668}main{box-sizing:border-box}.card{background:#fff;border-radius:12px;border:1px solid #b4c9d6;border-left:5px solid #007d80}
-form{background:#fff;padding:1.25rem;border-radius:12px;border:1px solid #b4c9d6;box-sizing:border-box}
-input,select{max-width:100%;box-sizing:border-box;background:#fff;color:#142c45;border:1px solid #687f91;border-radius:6px}
-button{background:#006e70;color:#fff;border:1px solid #006e70;border-radius:6px;cursor:pointer}
-:focus-visible{outline:3px solid #7a3e00;outline-offset:4px}
+:root {
+  font-family: Arial, sans-serif;
+  color: #183248;
+  background: #f2f6f8;
+  line-height: 1.55;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+footer {
+  background: #15374a;
+  color: white;
+  padding: 1.4rem max(1rem, calc((100% - 1080px) / 2));
+}
+header p {
+  color: #c4e4e3;
+  margin: 0.2rem 0;
+}
+main {
+  max-width: 1080px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+}
+a {
+  color: #126367;
+}
+header a {
+  color: #fff;
+}
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+h2 {
+  font-size: 1.3rem;
+}
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  max-width: 100%;
+  border-radius: 0.4rem;
+}
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #627985;
+  background: white;
+  color: #183248;
+}
+input[type="checkbox"] {
+  width: auto;
+}
+button,
+.button {
+  background: #126367;
+  color: white;
+  border: 0;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  display: inline-block;
+  text-decoration: none;
+  margin: 0.5rem 0.5rem 0.5rem 0;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.secondary {
+  background: #e4eff2;
+  color: #15374a;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+}
+.card,
+form,
+.panel {
+  padding: 1.4rem;
+  background: #fff;
+  border: 1px solid #d5e1e5;
+  border-radius: 0.65rem;
+  margin: 1rem 0;
+}
+small,
+.muted {
+  color: #4e6675;
+}
+.error {
+  color: #9b2330;
+  font-weight: bold;
+}
+.badge {
+  display: inline-block;
+  background: #e4eff2;
+  padding: 0.2rem 0.6rem;
+  border-radius: 1rem;
+  font-size: 0.85rem;
+}
+.metric {
+  font-size: 2rem;
+  color: #126367;
+  font-weight: bold;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: white;
+  color: #183248;
+  padding: 1rem;
+}
+.skip:focus {
+  top: 0;
+}
+*:focus-visible {
+  outline: 3px solid #d17600;
+  outline-offset: 3px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td,
+th {
+  text-align: left;
+  padding: 0.7rem;
+  border-bottom: 1px solid #ccd9df;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+p,
+a,
+li {
+  overflow-wrap: anywhere;
+}
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.toolbar > * {
+  flex: 1;
+  min-width: 160px;
+}
+.notice {
+  padding: 1rem;
+  border-left: 4px solid #126367;
+  background: #e9f3f1;
+}
+@media (min-width: 768px) {
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+@media print {
+  header,
+  nav,
+  button,
+  .skip,
+  footer {
+    display: none;
+  }
+  body {
+    background: white;
+  }
+  .card,
+  .panel {
+    break-inside: avoid;
+  }
+  main {
+    max-width: none;
+    margin: 0;
+  }
+}
